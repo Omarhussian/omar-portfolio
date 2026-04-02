@@ -41,8 +41,10 @@ export default function Hero() {
         >
           Bridging the gap between{" "}
           <span className="text-cyan-400 font-medium">complex engineering</span> and{" "}
-          <span className="text-pink-400 font-medium">fluid UI</span>. Specializing in
-          Fintech, Travel solutions, and AI-integrated dashboards.
+          <span className="text-pink-400 font-medium">fluid UI</span>. Specializing in{" "}
+          <span className="text-white font-medium">High-Scale Fintech</span> and{" "}
+          <span className="text-white font-medium">Immersive 3D Experiences</span>—with a focus
+          on Engineering Leadership and remote-first delivery for global teams.
         </motion.p>
 
         <motion.div

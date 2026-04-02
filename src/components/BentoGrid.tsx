@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Landmark, Plane, Shield, LucideIcon } from "lucide-react";
+import { ArrowUpRight, Landmark, Plane, Shield, Cuboid, LucideIcon } from "lucide-react";
 
 interface Project {
   title: string;
@@ -11,6 +11,7 @@ interface Project {
   icon: LucideIcon;
   gradient: string;
   iconColor: string;
+  badge?: string;
 }
 
 const projects: Project[] = [
@@ -23,6 +24,17 @@ const projects: Project[] = [
     icon: Landmark,
     gradient: "from-emerald-500/20 to-teal-500/20",
     iconColor: "text-emerald-400",
+  },
+  {
+    title: "Vault (In Development)",
+    category: "3D Immersive E-commerce",
+    description:
+      "Building a high-fidelity shopping engine with React Three Fiber. Focused on bridging WebGL performance with seamless Next.js usability.",
+    tech: ["Next.js", "R3F", "Cannon.js", "GLSL"],
+    icon: Cuboid,
+    gradient: "from-cyan-500/20 to-blue-500/20",
+    iconColor: "text-cyan-400",
+    badge: "Case Study Coming Soon",
   },
   {
     title: "Hertz & Aegean",
@@ -95,6 +107,14 @@ function ProjectCard({
           {project.description}
         </p>
 
+        {project.badge && (
+          <div className="mb-4">
+            <span className="px-3 py-1 text-xs font-medium bg-zinc-800/80 text-zinc-400 rounded-full">
+              {project.badge}
+            </span>
+          </div>
+        )}
+
         <div className="flex flex-wrap gap-2">
           {project.tech.map((t, i) => (
             <span
@@ -149,7 +169,7 @@ export default function BentoGrid() {
             viewport={{ once: true }}
             className="group"
           >
-            <ProjectCard project={projects[1]} hoverColor="blue" />
+            <ProjectCard project={projects[2]} hoverColor="blue" />
           </motion.div>
 
           <motion.div
@@ -159,7 +179,17 @@ export default function BentoGrid() {
             viewport={{ once: true }}
             className="group"
           >
-            <ProjectCard project={projects[2]} hoverColor="purple" />
+            <ProjectCard project={projects[3]} hoverColor="purple" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="group"
+          >
+            <ProjectCard project={projects[1]} hoverColor="blue" />
           </motion.div>
         </div>
       </div>

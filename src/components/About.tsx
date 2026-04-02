@@ -17,14 +17,21 @@ export default function About() {
           </h2>
           <p className="text-2xl md:text-3xl lg:text-4xl text-zinc-200 leading-relaxed font-light">
             I am a Senior Engineer with a deep focus on{" "}
-            <span className="text-white font-medium">usability and performance</span>. 
-            Currently at <span className="text-purple-400">Linakis.digital</span>, I lead front-end 
-            architectures for high-profile clients like{" "}
+            <span className="text-white font-medium">engineering impact</span> and shipping{" "}
+            <span className="text-white font-medium">high-performance</span>,{" "}
+            <span className="text-white font-medium">secure</span> interfaces that drive measurable
+            business outcomes. Currently at{" "}
+            <span className="text-purple-400">Significa</span>, I lead front-end architecture
+            for high-profile clients like{" "}
             <span className="text-white font-medium">Hertz</span> and{" "}
-            <span className="text-white font-medium">Aegean</span>. Previously, I integrated 
-            AI features at E-Vastel and built secure Fintech flows at IT-Fusion. I don&apos;t 
-            just write code; I marry functional requirements with creative design to produce 
-            optimal interfaces.
+            <span className="text-white font-medium">Aegean</span>, and I engineer secure banking
+            experiences for{" "}
+            <span className="text-white font-medium">FabMisr</span> and{" "}
+            <span className="text-white font-medium">NBE</span>. I’m a{" "}
+            <span className="text-white font-medium">remote-first advocate</span> with an{" "}
+            <span className="text-white font-medium">engineering leadership</span> mindset and aligning
+            product, design, and delivery while raising quality bars across performance, reliability,
+            and security.
           </p>
         </motion.div>
       </div>

@@ -6,30 +6,34 @@ import { Briefcase } from "lucide-react";
 const experiences = [
   {
     title: "Senior Front-End Engineer",
-    company: "Linakis.digital",
+    company: "Significa",
     period: "Mar 2024 - Present",
-    focus: "Multi-platform development for Hertz, FabMisr, NBE, and FlexCar",
+    focus:
+      "Architecting mission-critical booking systems for high-traffic travel platforms (Hertz, Aegean) and engineering secure financial interfaces serving millions of users (FabMisr, NBE). Optimized Core Web Vitals resulting in improved conversion rates, while leading front-end security implementation using DexGuard protocols.",
     current: true,
   },
   {
     title: "Senior Front-End Engineer",
     company: "E-Vastel",
     period: "Jun 2023 - Mar 2024",
-    focus: "Integrated AI functionalities and built a reusable UI component library",
+    focus:
+      "Delivered reusable UI foundations and integrated AI-powered capabilities, accelerating product iteration while improving maintainability, accessibility, and performance across teams.",
     current: false,
   },
   {
     title: "Senior Front-End / Mobile Developer",
     company: "IT-Fusion",
     period: "Mar 2022 - Jun 2023",
-    focus: "React Native for Fintech/Medical apps, performance optimization",
+    focus:
+      "Built cross-platform experiences for Fintech and healthcare products, focusing on performance, reliability, and UX clarity in complex user journeys.",
     current: false,
   },
   {
     title: "Junior Front-End Developer",
     company: "Guardianslabs",
     period: "May 2020 - Mar 2022",
-    focus: "Data-driven UX, SPA with JWT Auth",
+    focus:
+      "Shipped data-informed UX improvements and production SPAs with JWT auth, strengthening product quality through consistent delivery and iterative enhancement.",
     current: false,
   },
 ];
