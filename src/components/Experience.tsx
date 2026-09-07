@@ -6,8 +6,16 @@ import { Briefcase } from "lucide-react";
 const experiences = [
   {
     title: "Senior Front-End Engineer",
+    company: "Adree",
+    period: "Sep 2025 - Present",
+    focus:
+      "Building cross-platform iOS and Android apps with React Native and TypeScript. Leading frontend feature delivery and API integration for key products, including the KACCC platform, while optimizing performance, runtime efficiency, and component reusability across releases.",
+    current: true,
+  },
+  {
+    title: "Senior Front-End Engineer",
     company: "Significa",
-    period: "Mar 2024 - Present",
+    period: "Apr 2024 - Present",
     focus:
       "Architecting mission-critical booking systems for high-traffic travel platforms (Hertz, Aegean) and engineering secure financial interfaces serving millions of users (FabMisr, NBE). Optimized Core Web Vitals resulting in improved conversion rates, while leading front-end security implementation using DexGuard protocols.",
     current: true,

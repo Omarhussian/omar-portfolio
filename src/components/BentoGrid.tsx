@@ -78,8 +78,8 @@ function ProjectCard({
 
       <div className={`relative z-10 ${isLarge ? "h-full flex flex-col" : ""}`}>
         <div className="flex items-start justify-between mb-4">
-          <div className={`p-3 bg-[#DDE5FA] border-2 border-[#171816] ${project.iconColor}`}>
-            <IconComponent className={isLarge ? "w-6 h-6" : "w-5 h-5"} />
+          <div className={`flex size-12 shrink-0 items-center justify-center bg-[#DDE5FA] border-2 border-[#171816] ${project.iconColor}`}>
+            <IconComponent className="size-5" />
           </div>
           <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#173FAA] border-b-2 border-[#2457E6] pb-1">
             CASE FILE {String(index + 1).padStart(2, "0")}
