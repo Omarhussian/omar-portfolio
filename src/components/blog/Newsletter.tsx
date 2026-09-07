@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, CheckCircle2, Sparkles } from "lucide-react";
+import { Mail, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface NewsletterProps {
@@ -34,30 +34,22 @@ export default function Newsletter({ variant = "default" }: NewsletterProps) {
     <div
       className={`relative ${
         isCompact ? "p-6" : "p-8 md:p-12"
-      } rounded-3xl bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-cyan-500/10 border border-zinc-800 overflow-hidden`}
+      } comic-panel bg-[#FAF9F4] overflow-hidden`}
     >
-      {/* Glassmorphism overlay */}
-      <div className="absolute inset-0 bg-zinc-900/80 backdrop-blur-sm" />
-
-      {/* Animated background gradient */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-0 left-0 w-64 h-64 bg-purple-500 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-64 h-64 bg-cyan-500 rounded-full blur-3xl animate-pulse delay-1000" />
-      </div>
+      <div className="absolute inset-0 bg-[linear-gradient(transparent_31px,rgba(203,200,188,.52)_32px)] bg-[length:100%_32px]" />
+      <div className="comic-halftone absolute -right-10 -top-10 h-40 w-40 opacity-30" />
+      <div className="absolute bottom-0 left-0 h-2 w-2/5 bg-[#2457E6]" />
 
       {/* Content */}
       <div className="relative z-10">
         <div className={`${isCompact ? "text-center" : "max-w-2xl mx-auto text-center"}`}>
-          {/* Icon */}
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-purple-500/20 to-cyan-500/20 border border-purple-500/30 mb-4">
-            <Sparkles className="w-6 h-6 text-purple-400" />
-          </div>
+          <div className="comic-caption mb-7">Dispatch No. 001</div>
 
           {/* Heading */}
-          <h3 className={`${isCompact ? "text-xl" : "text-2xl md:text-3xl"} font-bold text-white mb-3`}>
+          <h3 className={`${isCompact ? "text-xl" : "text-3xl md:text-5xl"} font-black uppercase tracking-[-0.04em] text-[#171816] mb-3`}>
             {isCompact ? "Stay Updated" : "Join the Newsletter"}
           </h3>
-          <p className={`${isCompact ? "text-sm" : "text-base"} text-zinc-400 mb-6`}>
+          <p className={`${isCompact ? "text-sm" : "text-base"} text-[#686860] mb-6`}>
             {isCompact
               ? "Get insights on building high-scale systems"
               : "Get weekly insights on building secure, high-scale systems for Fintech, AI, and beyond."}
@@ -66,14 +58,14 @@ export default function Newsletter({ variant = "default" }: NewsletterProps) {
           {/* Form */}
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <div className="flex-1 relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500" />
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#74736B]" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
                 disabled={status !== "idle"}
-                className="w-full pl-12 pr-4 py-3 rounded-full bg-zinc-800/80 border border-zinc-700 text-white placeholder:text-zinc-500 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/20 transition-all disabled:opacity-50"
+                className="w-full pl-12 pr-4 py-3 bg-[#FAF9F4] border-2 border-[#171816] text-[#171816] placeholder:text-[#74736B] focus:outline-none focus:border-[#2457E6] focus:ring-2 focus:ring-[#2457E6]/20 transition-all disabled:opacity-50 shadow-[3px_3px_0_#CBC8BC]"
                 required
               />
             </div>
@@ -82,7 +74,7 @@ export default function Newsletter({ variant = "default" }: NewsletterProps) {
               disabled={status !== "idle"}
               whileHover={status === "idle" ? { scale: 1.05 } : {}}
               whileTap={status === "idle" ? { scale: 0.95 } : {}}
-              className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium hover:from-purple-600 hover:to-cyan-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 whitespace-nowrap"
+              className="px-6 py-3 bg-[#2457E6] border-2 border-[#171816] text-white font-bold uppercase tracking-wide hover:bg-[#173FAA] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 whitespace-nowrap shadow-[4px_4px_0_#171816] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_#171816]"
             >
               <AnimatePresence mode="wait">
                 {status === "idle" && <span key="idle">Subscribe</span>}
@@ -114,7 +106,7 @@ export default function Newsletter({ variant = "default" }: NewsletterProps) {
 
           {/* Coming soon note */}
           {!isCompact && (
-            <p className="text-xs text-zinc-600 mt-4">
+            <p className="text-xs text-[#858279] mt-4">
               Newsletter launching soon. Be among the first to get exclusive content!
             </p>
           )}

@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  --paper: #f2f0e8;
+  --paper-raised: #faf9f4;
+  --paper-deep: #e7e4da;
+  --ink: #171816;
+  --graphite: #686860;
+  --rule: #cbc8bc;
+  --cobalt: #2457e6;
+  --cobalt-wash: #dde5fa;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
@@ -16,6 +24,57 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  background-image:
+    linear-gradient(rgba(23, 24, 22, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.8), transparent 34%),
+    radial-gradient(circle at 80% 70%, rgba(36, 87, 230, 0.035), transparent 32%);
+  background-size: 100% 32px, 100% 100%, 100% 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+main > section,
+main > footer {
+  position: relative;
+  border-top: 1px solid var(--rule);
+}
+
+main > section:first-child {
+  border-top: 0;
+}
+
+.comic-panel {
+  border: 2px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.comic-halftone {
+  background-image: radial-gradient(circle, var(--cobalt) 1.3px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.comic-caption {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  background: var(--cobalt-wash);
+  padding: 0.45rem 0.75rem;
+  color: #173faa;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 /* Smooth scrolling */
@@ -29,16 +88,16 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #18181b;
+  background: var(--paper-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3f3f46;
-  border-radius: 4px;
+  background: #98958b;
+  border: 2px solid var(--paper-deep);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+  background: var(--cobalt);
 }
 
 /* Pulse animation for background blobs */
@@ -104,8 +163,8 @@ html {
 
 /* Selection color */
 ::selection {
-  background: #a855f7;
-  color: #fff;
+  background: var(--cobalt);
+  color: var(--paper-raised);
 }
 
 /* Blog post syntax highlighting */

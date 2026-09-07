@@ -190,21 +190,21 @@ export default function SnakeGame({ isOpen, onClose }: SnakeGameProps) {
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="relative bg-zinc-900 border border-purple-500/30 rounded-2xl p-6 shadow-2xl shadow-purple-500/20"
+          className="relative bg-[#FAF9F4] border border-[#2457E6] rounded-2xl p-6 shadow-2xl shadow-[#2457E6]/15"
         >
           {/* Header */}
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
-              <h2 className="text-xl font-bold text-white font-mono">
+              <h2 className="text-xl font-bold text-[#171816] font-mono">
                 {"<Snake/>"}
               </h2>
-              <span className="text-purple-400 font-mono text-sm">
+              <span className="text-[#2457E6] font-mono text-sm">
                 // Easter Egg Unlocked!
               </span>
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors"
+              className="p-2 rounded-lg hover:bg-[#E7E4DA] text-[#686860] hover:text-[#171816] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -212,19 +212,19 @@ export default function SnakeGame({ isOpen, onClose }: SnakeGameProps) {
 
           {/* Score */}
           <div className="flex items-center justify-between mb-4 px-2">
-            <div className="flex items-center gap-2 text-purple-400 font-mono">
+            <div className="flex items-center gap-2 text-[#2457E6] font-mono">
               <span>Score:</span>
-              <span className="text-white font-bold">{score}</span>
+              <span className="text-[#171816] font-bold">{score}</span>
             </div>
             <div className="flex items-center gap-2 text-amber-400 font-mono">
               <Trophy className="w-4 h-4" />
-              <span className="text-white font-bold">{highScore}</span>
+              <span className="text-[#171816] font-bold">{highScore}</span>
             </div>
           </div>
 
           {/* Game Board */}
           <div
-            className="relative border-2 border-purple-500/50 rounded-lg overflow-hidden"
+            className="relative border-2 border-[#2457E6] rounded-lg overflow-hidden"
             style={{
               width: GRID_SIZE * CELL_SIZE,
               height: GRID_SIZE * CELL_SIZE,
@@ -260,7 +260,7 @@ export default function SnakeGame({ isOpen, onClose }: SnakeGameProps) {
                   boxShadow: index === 0 ? "0 0 10px #a855f7" : "none",
                 }}
               >
-                <span className="text-white/80">
+                <span className="text-[#171816]/80">
                   {CODE_SYMBOLS[index % CODE_SYMBOLS.length]}
                 </span>
               </motion.div>
@@ -293,12 +293,12 @@ export default function SnakeGame({ isOpen, onClose }: SnakeGameProps) {
                 <h3 className="text-2xl font-bold text-red-400 font-mono mb-2">
                   {"// Game Over"}
                 </h3>
-                <p className="text-zinc-400 mb-4">
-                  Final Score: <span className="text-purple-400 font-bold">{score}</span>
+                <p className="text-[#686860] mb-4">
+                  Final Score: <span className="text-[#2457E6] font-bold">{score}</span>
                 </p>
                 <button
                   onClick={resetGame}
-                  className="flex items-center gap-2 px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg font-mono transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-[#2457E6] hover:bg-[#2457E6] text-[#171816] rounded-lg font-mono transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                   Restart
@@ -321,7 +321,7 @@ export default function SnakeGame({ isOpen, onClose }: SnakeGameProps) {
           </div>
 
           {/* Controls */}
-          <div className="mt-4 text-center text-zinc-500 text-sm font-mono">
+          <div className="mt-4 text-center text-[#74736B] text-sm font-mono">
             <p>↑↓←→ or WASD to move • Space to pause • Esc to close</p>
           </div>
         </motion.div>

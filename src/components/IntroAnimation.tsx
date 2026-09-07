@@ -24,16 +24,16 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
     <AnimatePresence>
       {phase < 2 && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#F2F0E8]"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
         >
           {/* Background gradient */}
-          <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#FAF9F4] via-[#F2F0E8] to-[#DDE5FA]" />
           
           {/* Animated glow */}
           <motion.div
-            className="absolute w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[150px]"
+            className="absolute w-[600px] h-[600px] bg-[#2457E6] rounded-full blur-[150px]"
             animate={{
               scale: [1, 1.2, 1],
               opacity: [0.2, 0.4, 0.2],
@@ -49,7 +49,7 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
               transition={{ duration: 0.5, type: "spring", stiffness: 200 }}
               className="mb-6"
             >
-              <span className="text-7xl md:text-9xl font-bold bg-gradient-to-r from-purple-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="text-7xl md:text-9xl font-bold bg-gradient-to-r from-[#2457E6] via-[#2457E6] to-[#2457E6] bg-clip-text text-transparent">
                 {"<OH/>"}
               </span>
             </motion.div>
@@ -59,7 +59,7 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
               initial={{ y: 20, opacity: 0 }}
               animate={phase >= 1 ? { y: 0, opacity: 1 } : {}}
               transition={{ delay: 0.2, duration: 0.4 }}
-              className="text-2xl md:text-3xl font-medium text-white mb-2"
+              className="text-2xl md:text-3xl font-medium text-[#171816] mb-2"
             >
               Omar Hussain
             </motion.h1>
@@ -69,7 +69,7 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
               initial={{ y: 20, opacity: 0 }}
               animate={phase >= 1 ? { y: 0, opacity: 1 } : {}}
               transition={{ delay: 0.4, duration: 0.4 }}
-              className="text-zinc-500 tracking-widest uppercase text-sm"
+              className="text-[#74736B] tracking-widest uppercase text-sm"
             >
               Senior Front-End Engineer
             </motion.p>
@@ -79,7 +79,7 @@ export default function IntroAnimation({ onComplete }: IntroAnimationProps) {
               initial={{ scaleX: 0, opacity: 0 }}
               animate={phase >= 1 ? { scaleX: 1, opacity: 1 } : {}}
               transition={{ delay: 0.6, duration: 0.8, ease: "easeInOut" }}
-              className="mt-8 mx-auto w-48 h-0.5 bg-gradient-to-r from-transparent via-purple-500 to-transparent origin-left"
+              className="mt-8 mx-auto w-48 h-0.5 bg-gradient-to-r from-transparent via-[#2457E6] to-transparent origin-left"
             />
           </div>
         </motion.div>

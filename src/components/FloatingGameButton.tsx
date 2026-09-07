@@ -24,7 +24,7 @@ export default function FloatingGameButton({ onClick }: FloatingGameButtonProps)
         onMouseLeave={() => setIsHovered(false)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="relative flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-full shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 transition-shadow"
+        className="relative flex items-center gap-2 px-4 py-3 bg-[#2457E6] text-white rounded-full shadow-lg shadow-[#2457E6]/15 hover:bg-[#173FAA] hover:shadow-[#2457E6]/20 transition-all"
       >
         <motion.div
           animate={{ rotate: isHovered ? [0, -10, 10, 0] : 0 }}
@@ -40,7 +40,7 @@ export default function FloatingGameButton({ onClick }: FloatingGameButtonProps)
               animate={{ width: "auto", opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="text-sm font-medium whitespace-nowrap overflow-hidden"
+              className="hidden md:inline-block text-sm font-medium whitespace-nowrap overflow-hidden"
             >
               Play Snake
             </motion.span>
@@ -49,7 +49,7 @@ export default function FloatingGameButton({ onClick }: FloatingGameButtonProps)
 
         {/* Pulse animation */}
         <motion.div
-          className="absolute inset-0 rounded-full bg-purple-500"
+          className="absolute inset-0 rounded-full bg-[#2457E6]"
           animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           style={{ zIndex: -1 }}

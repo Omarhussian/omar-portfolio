@@ -15,16 +15,18 @@ export default async function HomePage() {
 
   return (
     <>
-      <main className="min-h-screen bg-zinc-950">
+      <main className="min-h-screen bg-[#F2F0E8]">
         <Hero />
         <About />
         <Experience />
         <BentoGrid />
         <LatestArticles posts={posts} />
         <Skills />
-        <div className="max-w-6xl mx-auto px-6 pb-32">
-          <Newsletter />
-        </div>
+        <section className="relative overflow-hidden border-t border-[#CBC8BC] bg-[#F2F0E8] px-6 py-28 md:py-36">
+          <div className="max-w-6xl mx-auto">
+            <Newsletter />
+          </div>
+        </section>
         <Footer />
       </main>
       

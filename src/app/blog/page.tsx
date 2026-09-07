@@ -19,7 +19,7 @@ export default async function BlogPage() {
   const posts = await getAllPosts();
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="min-h-screen bg-[#F2F0E8]">
       {/* Hero Section */}
       <BlogHero />
 
@@ -27,13 +27,13 @@ export default async function BlogPage() {
       <section className="max-w-6xl mx-auto px-6 py-16 md:py-24">
         {posts.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-zinc-500 text-lg">No posts yet. Check back soon!</p>
+            <p className="text-[#74736B] text-lg">No posts yet. Check back soon!</p>
           </div>
         ) : (
           <>
             <div className="mb-12">
-              <h2 className="text-2xl font-bold text-white mb-2">All Articles</h2>
-              <p className="text-zinc-400">{posts.length} article{posts.length !== 1 ? "s" : ""}</p>
+              <h2 className="text-2xl font-bold text-[#171816] mb-2">All Articles</h2>
+              <p className="text-[#686860]">{posts.length} article{posts.length !== 1 ? "s" : ""}</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {posts.map((post) => (

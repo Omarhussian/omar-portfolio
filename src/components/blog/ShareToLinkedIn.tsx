@@ -18,7 +18,7 @@ export default function ShareToLinkedIn({ url, title }: ShareToLinkedInProps) {
   return (
     <button
       onClick={handleShare}
-      className="flex items-center gap-2 px-5 py-3 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-white font-medium transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30 hover:scale-105"
+      className="flex items-center gap-2 px-5 py-3 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-white font-medium transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20 hover:scale-[1.02]"
     >
       <Linkedin className="w-5 h-5" />
       <span>Share on LinkedIn</span>

@@ -19,7 +19,7 @@ export default function LatestArticles({ posts }: LatestArticlesProps) {
   }
 
   return (
-    <section className="py-32 px-6 bg-zinc-950">
+    <section className="py-32 px-6 bg-[#F2F0E8]">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -31,16 +31,14 @@ export default function LatestArticles({ posts }: LatestArticlesProps) {
         >
           <div className="flex items-end justify-between flex-wrap gap-4">
             <div>
-              <h2 className="text-sm font-medium tracking-widest uppercase text-zinc-500 mb-4">
-                Latest Insights
-              </h2>
-              <p className="text-xl text-zinc-400">
+              <h2 className="comic-caption mb-4">Reading Room / Latest Insights</h2>
+              <p className="text-xl text-[#686860]">
                 Thoughts on building secure, scalable systems
               </p>
             </div>
             <Link
               href="/blog"
-              className="group flex items-center gap-2 text-sm font-medium text-purple-400 hover:text-purple-300 transition-colors"
+              className="group flex items-center gap-2 border-2 border-[#171816] bg-[#FAF9F4] px-4 py-2 text-sm font-bold uppercase text-[#173FAA] shadow-[3px_3px_0_#171816] transition-transform hover:-translate-y-0.5"
             >
               <span>View all articles</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

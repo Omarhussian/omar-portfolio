@@ -40,21 +40,21 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section className="py-32 px-6 bg-zinc-900/50">
+    <section className="py-32 px-6 bg-[#FAF9F4]">
       <div className="max-w-4xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-sm font-medium tracking-widest uppercase text-zinc-500 mb-16"
+          className="comic-caption mb-16"
         >
           Experience
         </motion.h2>
 
         <div className="relative">
           {/* Timeline Line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-purple-500/50 via-zinc-700 to-zinc-800" />
+          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-[#2457E6] via-[#CBC8BC] to-[#CBC8BC]" />
 
           <div className="space-y-12">
             {experiences.map((exp, index) => (
@@ -68,33 +68,33 @@ export default function Experience() {
               >
                 {/* Timeline Dot */}
                 <div
-                  className={`absolute left-0 md:left-8 -translate-x-1/2 w-4 h-4 rounded-full border-2 ${
+                  className={`absolute left-0 md:left-8 -translate-x-1/2 w-4 h-4 border-2 ${
                     exp.current
-                      ? "bg-purple-500 border-purple-400 shadow-lg shadow-purple-500/50"
-                      : "bg-zinc-800 border-zinc-600"
+                      ? "bg-[#2457E6] border-[#171816] shadow-[2px_2px_0_#171816]"
+                      : "bg-[#E7E4DA] border-[#B7B3A7]"
                   }`}
                 />
 
-                <div className="group">
+                <div className="group border-2 border-[#171816] bg-[#F2F0E8] p-5 shadow-[4px_4px_0_#CBC8BC] md:p-6">
                   <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
-                    <h3 className="text-xl font-semibold text-white group-hover:text-purple-400 transition-colors">
+                    <h3 className="text-xl font-semibold text-[#171816] group-hover:text-[#2457E6] transition-colors">
                       {exp.title}
                     </h3>
                     {exp.current && (
-                      <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-purple-500/20 text-purple-400 rounded-full w-fit">
+                      <span className="inline-flex items-center px-2 py-0.5 text-xs font-bold uppercase bg-[#DDE5FA] text-[#173FAA] border border-[#2457E6] w-fit">
                         Current
                       </span>
                     )}
                   </div>
                   
-                  <div className="flex items-center gap-2 text-zinc-400 mb-3">
+                  <div className="flex items-center gap-2 text-[#686860] mb-3">
                     <Briefcase className="w-4 h-4" />
                     <span className="font-medium">{exp.company}</span>
-                    <span className="text-zinc-600">•</span>
-                    <span className="text-zinc-500 text-sm">{exp.period}</span>
+                    <span className="text-[#858279]">•</span>
+                    <span className="text-[#74736B] text-sm">{exp.period}</span>
                   </div>
                   
-                  <p className="text-zinc-400 leading-relaxed">{exp.focus}</p>
+                  <p className="text-[#686860] leading-relaxed">{exp.focus}</p>
                 </div>
               </motion.div>
             ))}

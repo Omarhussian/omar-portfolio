@@ -80,22 +80,22 @@ const mdxComponents = {
   code: (props: any) => {
     // Inline code
     if (!props.className) {
-      return <code className="text-cyan-400 bg-zinc-800 px-1.5 py-0.5 rounded text-sm" {...props} />;
+      return <code className="text-[#2457E6] bg-[#E7E4DA] px-1.5 py-0.5 rounded text-sm" {...props} />;
     }
     // Code block (handled by pre)
     return <code {...props} />;
   },
   pre: (props: any) => (
-    <pre className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 overflow-x-auto mb-6" {...props} />
+    <pre className="bg-[#FAF9F4] border border-[#CBC8BC] rounded-xl p-6 overflow-x-auto mb-6" {...props} />
   ),
   blockquote: (props: any) => (
     <blockquote
-      className="border-l-4 border-purple-500 bg-zinc-900/50 py-4 px-6 rounded-r-lg my-6 italic"
+      className="border-l-4 border-[#2457E6] bg-[#FAF9F4] py-4 px-6 rounded-r-lg my-6 italic"
       {...props}
     />
   ),
   a: (props: any) => (
-    <a className="text-purple-400 hover:text-purple-300 hover:underline transition-colors" {...props} />
+    <a className="text-[#2457E6] hover:text-[#2457E6] hover:underline transition-colors" {...props} />
   ),
 };
 

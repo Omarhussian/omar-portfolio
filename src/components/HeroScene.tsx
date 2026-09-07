@@ -28,7 +28,7 @@ export default function HeroScene() {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    const colors = ["#a855f7", "#8b5cf6", "#7c3aed", "#6d28d9", "#c084fc"];
+    const colors = ["#2457e6", "#2f62ea", "#173faa", "#6688ee", "#9aaff4"];
 
     const setupCanvas = () => {
       const rect = canvas.getBoundingClientRect();
@@ -53,7 +53,7 @@ export default function HeroScene() {
       if (!offCtx) return particles;
 
       offCtx.font = `bold ${fontSize}px "Inter", system-ui, -apple-system, sans-serif`;
-      offCtx.fillStyle = "#a855f7";
+      offCtx.fillStyle = "#2457e6";
       offCtx.textAlign = "center";
       offCtx.textBaseline = "middle";
       offCtx.fillText(text, width / 2, height / 2);
@@ -195,20 +195,20 @@ export default function HeroScene() {
       onMouseLeave={handleMouseLeave}
     >
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-950/50 via-zinc-900 to-zinc-950" />
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,#FAF9F4_0%,#F2F0E8_58%,#DDE5FA_100%)]" />
       
       {/* Ambient glow */}
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-violet-600/15 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#DDE5FA]/60 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-[#DDE5FA]/45 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Particle canvas */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0 w-full h-full opacity-[0.16] md:opacity-25"
       />
 
       {/* Top/bottom gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/50 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#F2F0E8] via-transparent to-[#FAF9F4]/60 pointer-events-none" />
     </div>
   );
 }
