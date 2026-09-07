@@ -15,10 +15,10 @@ const experiences = [
   {
     title: "Senior Front-End Engineer",
     company: "Significa",
-    period: "Apr 2024 - Present",
+    period: "Apr 2024 - Sep 2025",
     focus:
       "Architecting mission-critical booking systems for high-traffic travel platforms (Hertz, Aegean) and engineering secure financial interfaces serving millions of users (FabMisr, NBE). Optimized Core Web Vitals resulting in improved conversion rates, while leading front-end security implementation using DexGuard protocols.",
-    current: true,
+    current: false,
   },
   {
     title: "Senior Front-End Engineer",

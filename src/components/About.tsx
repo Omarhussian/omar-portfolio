@@ -15,16 +15,16 @@ export default function About() {
           <div className="comic-caption mb-8">Narration / About</div>
           <div className="comic-panel relative bg-[#FAF9F4] p-7 md:p-12 overflow-hidden">
           <div className="comic-halftone absolute -bottom-10 -right-10 h-40 w-40 opacity-20" />
-          <p className="relative z-10 text-2xl md:text-3xl lg:text-4xl text-[#272824] leading-relaxed font-light">
+          <p className="relative z-10 text-[1rem] leading-[1.618] text-[#272824] font-light md:text-[1.272rem]">
             I am a Senior Engineer with a deep focus on{" "}
             <span className="text-[#171816] font-medium">engineering impact</span> and shipping{" "}
             <span className="text-[#171816] font-medium">high-performance</span>,{" "}
             <span className="text-[#171816] font-medium">secure</span> interfaces that drive measurable
             business outcomes. Currently at{" "}
-            <span className="text-[#2457E6]">Significa</span>, I lead front-end architecture
-            for high-profile clients like{" "}
+            <span className="text-[#2457E6]">Adree</span>, I build cross-platform mobile products.
+            Previously at Significa, I led front-end architecture for high-profile clients like{" "}
             <span className="text-[#171816] font-medium">Hertz</span> and{" "}
-            <span className="text-[#171816] font-medium">Aegean</span>, and I engineer secure banking
+            <span className="text-[#171816] font-medium">Aegean</span>, and engineered secure banking
             experiences for{" "}
             <span className="text-[#171816] font-medium">FabMisr</span> and{" "}
             <span className="text-[#171816] font-medium">NBE</span>. I’m a{" "}

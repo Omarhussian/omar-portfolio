@@ -19,6 +19,8 @@ export default function FloatingGameButton({ onClick }: FloatingGameButtonProps)
       transition={{ delay: 2, duration: 0.5, type: "spring" }}
     >
       <motion.button
+        type="button"
+        aria-label="Play Snake"
         onClick={onClick}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -47,9 +49,9 @@ export default function FloatingGameButton({ onClick }: FloatingGameButtonProps)
           )}
         </AnimatePresence>
 
-        {/* Pulse animation */}
         <motion.div
-          className="absolute inset-0 rounded-full bg-[#2457E6]"
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-full bg-[#2457E6]"
           animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           style={{ zIndex: -1 }}

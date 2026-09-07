@@ -16,7 +16,9 @@ export default function GameWrapper() {
 
   return (
     <>
-      <FloatingGameButton onClick={() => setShowGame(true)} />
+      {!showGame && (
+        <FloatingGameButton onClick={() => setShowGame(true)} />
+      )}
       <SnakeGame isOpen={showGame} onClose={() => setShowGame(false)} />
     </>
   );
