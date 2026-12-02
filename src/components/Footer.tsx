@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 export default function Footer() {
@@ -24,15 +25,15 @@ export default function Footer() {
             Senior Front-End Engineer • Cairo, Egypt
           </p>
           <nav className="flex gap-6 mt-4 justify-center md:justify-start">
-            <a href="/#about" className="text-sm text-[#CBC8BC] hover:text-white transition-colors">
+            <Link href="/?view=about" className="text-sm text-[#CBC8BC] hover:text-white transition-colors">
               About
-            </a>
-            <a href="/blog" className="text-sm text-[#CBC8BC] hover:text-white transition-colors">
+            </Link>
+            <Link href="/blog" className="text-sm text-[#CBC8BC] hover:text-white transition-colors">
               Blog
-            </a>
-            <a href="/#projects" className="text-sm text-[#CBC8BC] hover:text-white transition-colors">
+            </Link>
+            <Link href="/?view=banks" className="text-sm text-[#CBC8BC] hover:text-white transition-colors">
               Projects
-            </a>
+            </Link>
           </nav>
         </div>
 

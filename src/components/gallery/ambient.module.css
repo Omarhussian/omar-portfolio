@@ -1,0 +1,211 @@
+.ambient {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Living light: the nearest piece's lamp brightens and its dust starts to drift. */
+
+.cone {
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 700ms ease;
+}
+
+.motes {
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.cone[data-on="true"],
+.motes[data-on="true"] {
+  opacity: 1;
+}
+
+.mote {
+  animation: mote var(--md, 8s) ease-in-out var(--ml, 0s) infinite alternate paused;
+}
+
+.motes[data-on="true"] .mote {
+  animation-play-state: running;
+}
+
+/* The cat wakes for the travel pieces either side of its bench. */
+
+.catAsleep,
+.catAwake {
+  transition: opacity 320ms ease;
+}
+
+.catAwake {
+  opacity: 0;
+}
+
+.ambient:is([data-near="hertz"], [data-near="aegean"]) .catAsleep {
+  opacity: 0;
+}
+
+.ambient:is([data-near="hertz"], [data-near="aegean"]) .catAwake {
+  opacity: 1;
+}
+
+.catBreathe {
+  animation: catBreathe 3.8s ease-in-out infinite;
+}
+
+.ambient:is([data-near="hertz"], [data-near="aegean"]) .catStretch {
+  animation: catStretch 1.7s ease-out both;
+}
+
+.ambient:is([data-near="hertz"], [data-near="aegean"]) .catTail {
+  animation: catTail 2.4s ease-in-out 1.3s infinite;
+}
+
+/* The guard dozes until someone looks at the wall of eyes. */
+
+.guardLean {
+  transform: rotate(-9deg);
+  transition: transform 600ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.guardHead {
+  transform: rotate(-26deg);
+  transition: transform 500ms ease 100ms;
+}
+
+.guardBreathe {
+  animation: guardBreathe 4.4s ease-in-out infinite alternate;
+}
+
+.ambient[data-near="parmax"] :is(.guardLean, .guardHead) {
+  transform: none;
+}
+
+.ambient[data-near="parmax"] .guardBreathe {
+  animation-play-state: paused;
+}
+
+.ambient[data-near="parmax"] .guardArm {
+  animation: tipArm 1.8s ease-in-out 0.5s both;
+}
+
+.ambient[data-near="parmax"] .guardCap {
+  animation: tipCap 1.8s ease-in-out 0.5s both;
+}
+
+.dozeOnly,
+.awakeOnly,
+.zeds {
+  transition: opacity 250ms ease;
+}
+
+.awakeOnly,
+.zed {
+  opacity: 0;
+}
+
+.ambient[data-near="parmax"] :is(.dozeOnly, .zeds) {
+  opacity: 0;
+}
+
+.ambient[data-near="parmax"] .awakeOnly {
+  opacity: 1;
+}
+
+.zed {
+  animation: zed 4.2s ease-out infinite;
+}
+
+.zeds > :nth-child(2) .zed {
+  animation-delay: 1.4s;
+}
+
+.zeds > :nth-child(3) .zed {
+  animation-delay: 2.8s;
+}
+
+/* The child keeps sketching and looks up when someone walks past. */
+
+.childArm {
+  animation: sketch 1.2s ease-in-out infinite;
+}
+
+.childHead {
+  animation: glance 11s ease-in-out infinite;
+}
+
+.childLook {
+  transition: transform 400ms ease;
+}
+
+.ambient[data-walking="true"]:is([data-near="experience"], [data-near="skills"]) .childLook {
+  transform: rotate(16deg);
+}
+
+@keyframes mote {
+  to { transform: translate(var(--mx, 0), var(--my, -10px)); }
+}
+
+@keyframes catBreathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 1.07); }
+}
+
+@keyframes catStretch {
+  0% { transform: scale(1.32, 0.55); }
+  45% { transform: scale(1.36, 0.56); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes catTail {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-20deg); }
+  32% { transform: rotate(10deg); }
+}
+
+@keyframes guardBreathe {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(1deg); }
+}
+
+@keyframes tipArm {
+  0% { transform: rotate(0deg); }
+  38%, 66% { transform: rotate(128deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes tipCap {
+  0%, 30% { transform: none; }
+  44%, 64% { transform: translate(-1px, -5px) rotate(-16deg); }
+  84%, 100% { transform: none; }
+}
+
+@keyframes zed {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  70% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(7px, -12px); }
+}
+
+@keyframes sketch {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(6deg); }
+  50% { transform: rotate(-3deg); }
+  75% { transform: rotate(4deg); }
+}
+
+@keyframes glance {
+  0%, 78%, 100% { transform: rotate(-10deg); }
+  82%, 92% { transform: rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

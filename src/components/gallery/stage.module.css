@@ -1,0 +1,516 @@
+.frame {
+  --paper: #f2f0e8;
+  --raised: #faf9f4;
+  --ink: #171816;
+  --graphite: #686860;
+  --rule: #cbc8bc;
+  --cobalt: #2457e6;
+  --deep: #173faa;
+  --wash: #dde5fa;
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
+  overscroll-behavior: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Top bar */
+
+.topBar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "brand map actions";
+  align-items: center;
+  column-gap: 32px;
+  flex: none;
+  padding: calc(8px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 8px
+    calc(20px + env(safe-area-inset-left));
+  border-bottom: 2px solid var(--ink);
+  background: var(--raised);
+}
+
+.brand,
+.action,
+.iconAction,
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.brand {
+  grid-area: brand;
+  justify-content: flex-start;
+  font-size: 0.8125rem;
+}
+
+.brandShort {
+  display: none;
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action {
+  padding: 0 10px;
+}
+
+.brand:hover,
+.action:hover,
+.iconAction:hover {
+  color: var(--cobalt);
+}
+
+.primaryAction {
+  height: 40px;
+  margin: 2px 3px 2px 6px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  background: var(--cobalt);
+  color: var(--raised);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.primaryAction:hover {
+  background: var(--deep);
+}
+
+.primaryAction:active {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+
+.brand:focus-visible,
+.action:focus-visible,
+.iconAction:focus-visible,
+.primaryAction:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* Mini map */
+
+.map {
+  grid-area: map;
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 640px;
+  height: 44px;
+}
+
+.mapLine {
+  position: absolute;
+  top: 21px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--ink);
+}
+
+.mapDots {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mapStop {
+  position: absolute;
+  top: 0;
+  /* One slot of the map: no gaps and no overlap between neighbours. */
+  width: calc(100% / 12);
+  max-width: 44px;
+  height: 44px;
+  transform: translateX(-50%);
+}
+
+.mapDot {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.mapDot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ink);
+  background: var(--raised);
+  transform: translate(-50%, -50%);
+}
+
+.mapDot:hover::before,
+.mapDot[data-active="true"]::before {
+  background: var(--cobalt);
+}
+
+.mapDot:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: -4px;
+}
+
+.mapTip {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 4px);
+  left: 50%;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  background: var(--wash);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--deep);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+
+.mapDot:focus-visible .mapTip {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .mapDot:hover .mapTip {
+    visibility: visible;
+  }
+}
+
+/* As wide as the map, so a percentage translate is a percentage of the map. */
+.markerTrack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.marker {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  border: 6px solid transparent;
+  border-top: 9px solid var(--cobalt);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+/* Stage */
+
+.stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--paper);
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  --s: 1;
+}
+
+.camera,
+.foreground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.foreground {
+  pointer-events: none;
+}
+
+.world {
+  position: relative;
+  transform-origin: 0 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.character {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Entrance wall text */
+
+.entrance {
+  position: absolute;
+  top: 150px;
+  /* Clear wall between the entrance column and the first piece. */
+  left: 376px;
+  width: 440px;
+}
+
+.entranceName {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.entranceRole {
+  margin: 20px 0 0;
+  font-size: max(22px, calc(13px / var(--s)));
+  font-weight: 500;
+}
+
+.entranceMeta {
+  margin: 10px 0 0;
+  color: var(--graphite);
+  font-family: var(--mono);
+  font-size: max(13px, calc(11px / var(--s)));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Exhibits */
+
+.exhibits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exhibit {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+}
+
+.exhibit:focus-visible {
+  outline: 4px solid var(--cobalt);
+  outline-offset: 8px;
+}
+
+.label {
+  position: absolute;
+  width: max-content;
+  max-width: 250px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 2px solid var(--ink);
+  background: var(--raised);
+  box-shadow: 3px 3px 0 var(--ink);
+  line-height: 1.3;
+}
+
+.label[data-floor="true"] {
+  transform: translateX(-50%);
+}
+
+.labelTitle,
+.labelCaption {
+  display: block;
+}
+
+.labelTitle {
+  font-family: var(--mono);
+  font-size: clamp(13px, calc(11px / var(--s)), 22px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.labelCaption {
+  margin-top: 2px;
+  color: var(--graphite);
+  font-size: clamp(13px, calc(11px / var(--s)), 22px);
+}
+
+.prompt,
+.hint {
+  border: 2px solid var(--ink);
+  background: var(--wash);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--deep);
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.prompt {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: 6px 12px;
+  font-size: clamp(13px, calc(11px / var(--s)), 24px);
+  transform: translate(-50%, -50%);
+}
+
+.hint {
+  position: absolute;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 0.75rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  white-space: normal;
+  text-align: center;
+}
+
+.key {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 0 0.35em;
+  border: 2px solid var(--ink);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+}
+
+.tapHint {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .keyHint {
+    display: none;
+  }
+
+  .tapHint {
+    display: inline;
+  }
+}
+
+/* Compact */
+
+@media (max-width: 1060px) {
+  .topBar {
+    column-gap: 16px;
+    padding-right: calc(12px + env(safe-area-inset-right));
+    padding-left: calc(12px + env(safe-area-inset-left));
+  }
+
+  .brandFull {
+    display: none;
+  }
+
+  .brandShort {
+    display: inline;
+  }
+}
+
+@media (max-width: 660px) {
+  .topBar {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand actions"
+      "map map";
+    column-gap: 4px;
+    padding-top: calc(4px + env(safe-area-inset-top));
+    padding-bottom: 0;
+  }
+
+  .actions {
+    justify-content: flex-end;
+    gap: 0;
+  }
+
+  .action,
+  .primaryAction {
+    letter-spacing: 0.02em;
+  }
+
+  .action {
+    padding: 0 8px;
+  }
+
+  .primaryAction {
+    height: 44px;
+    padding: 0 10px;
+  }
+
+  .map {
+    max-width: none;
+  }
+}
+
+/* Portrait phones start on about 380 units of doorway: hang the text as a sign. */
+@media (max-width: 660px) and (orientation: portrait) {
+  .entrance {
+    top: 196px;
+    left: 110px;
+    width: 300px;
+    padding: 14px 16px;
+    border: 2px solid var(--ink);
+    background: var(--raised);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .entranceName {
+    font-size: 38px;
+  }
+
+  .entranceRole {
+    margin-top: 12px;
+    font-size: max(19px, calc(13px / var(--s)));
+  }
+}
+
+@media (max-width: 340px) {
+  .brand {
+    display: none;
+  }
+}

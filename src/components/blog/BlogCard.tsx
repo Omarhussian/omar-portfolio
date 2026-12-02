@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight, Clock, Calendar } from "lucide-react";
 import { PostMetadata } from "@/types/blog";
