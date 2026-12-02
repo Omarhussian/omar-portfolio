@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getAllPosts, getPostBySlug, getPostSlugs } from "@/lib/mdx";
+import type { ComponentPropsWithoutRef } from "react";
+import { getPostBySlug, getPostSlugs } from "@/lib/mdx";
 import PostLayout from "@/components/blog/PostLayout";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeHighlight from "rehype-highlight";
@@ -71,13 +72,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
 // MDX Components for custom styling
 const mdxComponents = {
-  h1: (props: any) => <h1 className="text-4xl font-bold mt-8 mb-4" {...props} />,
-  h2: (props: any) => <h2 className="text-3xl font-bold mt-12 mb-6" {...props} />,
-  h3: (props: any) => <h3 className="text-2xl font-bold mt-8 mb-4" {...props} />,
-  p: (props: any) => <p className="mb-6 leading-relaxed" {...props} />,
-  ul: (props: any) => <ul className="list-disc list-inside mb-6 space-y-2" {...props} />,
-  ol: (props: any) => <ol className="list-decimal list-inside mb-6 space-y-2" {...props} />,
-  code: (props: any) => {
+  h1: (props: ComponentPropsWithoutRef<"h1">) => <h1 className="text-4xl font-bold mt-8 mb-4" {...props} />,
+  h2: (props: ComponentPropsWithoutRef<"h2">) => <h2 className="text-3xl font-bold mt-12 mb-6" {...props} />,
+  h3: (props: ComponentPropsWithoutRef<"h3">) => <h3 className="text-2xl font-bold mt-8 mb-4" {...props} />,
+  p: (props: ComponentPropsWithoutRef<"p">) => <p className="mb-6 leading-relaxed" {...props} />,
+  ul: (props: ComponentPropsWithoutRef<"ul">) => <ul className="list-disc list-inside mb-6 space-y-2" {...props} />,
+  ol: (props: ComponentPropsWithoutRef<"ol">) => <ol className="list-decimal list-inside mb-6 space-y-2" {...props} />,
+  code: (props: ComponentPropsWithoutRef<"code">) => {
     // Inline code
     if (!props.className) {
       return <code className="text-[#2457E6] bg-[#E7E4DA] px-1.5 py-0.5 rounded text-sm" {...props} />;
@@ -85,16 +86,16 @@ const mdxComponents = {
     // Code block (handled by pre)
     return <code {...props} />;
   },
-  pre: (props: any) => (
+  pre: (props: ComponentPropsWithoutRef<"pre">) => (
     <pre className="bg-[#FAF9F4] border border-[#CBC8BC] rounded-xl p-6 overflow-x-auto mb-6" {...props} />
   ),
-  blockquote: (props: any) => (
+  blockquote: (props: ComponentPropsWithoutRef<"blockquote">) => (
     <blockquote
       className="border-l-4 border-[#2457E6] bg-[#FAF9F4] py-4 px-6 rounded-r-lg my-6 italic"
       {...props}
     />
   ),
-  a: (props: any) => (
+  a: (props: ComponentPropsWithoutRef<"a">) => (
     <a className="text-[#2457E6] hover:text-[#2457E6] hover:underline transition-colors" {...props} />
   ),
 };

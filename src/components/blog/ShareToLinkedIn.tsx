@@ -7,7 +7,7 @@ interface ShareToLinkedInProps {
   title: string;
 }
 
-export default function ShareToLinkedIn({ url, title }: ShareToLinkedInProps) {
+export default function ShareToLinkedIn({ url }: ShareToLinkedInProps) {
   const handleShare = () => {
     const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
       url
